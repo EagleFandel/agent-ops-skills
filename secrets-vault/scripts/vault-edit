@@ -1,0 +1,5 @@
+#!/bin/sh
+# Open the encrypted vault in $EDITOR and re-encrypt on save.
+set -eu
+VAULT="${VAULT_FILE:-$HOME/.claude/secrets/vault.sops.yaml}"
+exec sops "$VAULT"

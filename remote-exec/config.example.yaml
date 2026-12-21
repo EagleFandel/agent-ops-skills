@@ -1,0 +1,24 @@
+# Example configuration for the remote-exec skill.
+# Copy to config.yaml (git-ignored) and fill in your own values.
+
+host_alias: nas                 # ~/.ssh/config Host alias for the primary node
+lan_address: 192.168.1.50       # Node LAN address used for preview URLs
+ssh_user: youruser              # SSH login user on the node
+workspace_root: /mnt/data/agent-exec   # Data-volume workspace root (never / or /home)
+
+cloud_server:
+  host_alias: cloud             # ~/.ssh/config alias for the cloud fallback (optional)
+  workspace_root: /mnt/data/agent-exec
+
+toolchain:
+  node_dir: /mnt/data/agent-exec/tools/node-v22/bin
+  npm_cache: /mnt/data/agent-exec/caches/npm
+  python: /usr/bin/python3
+
+limits:
+  workspace_cap_gb: 50          # Hard stop for workspace growth
+  cleanup_review_gb: 35         # Stop new migrations and report at/above this
+
+vault:
+  path: ~/.claude/secrets/vault.sops.yaml
+  wrappers_dir: /mnt/data/agent-exec/tools/bin

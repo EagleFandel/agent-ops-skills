@@ -1,0 +1,10 @@
+#!/bin/sh
+# Run a command with every vault key injected into its environment.
+# Usage: vault-run COMMAND [ARGS...]
+set -eu
+VAULT="${VAULT_FILE:-$HOME/.claude/secrets/vault.sops.yaml}"
+if [ "$#" -lt 1 ]; then
+  echo "usage: vault-run COMMAND [ARGS...]" >&2
+  exit 2
+fi
+exec sops exec-env "$VAULT" "$*"

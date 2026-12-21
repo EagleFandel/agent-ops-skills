@@ -1,0 +1,10 @@
+# Local site config (hosts, paths) — never commit
+remote-exec/config.yaml
+
+# Decrypted / private material — never commit
+*.dec.yaml
+*.dec.json
+.env
+.env.*
+*.key
+keys.txt

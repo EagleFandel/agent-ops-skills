@@ -1,0 +1,10 @@
+#!/bin/sh
+# Usage: vault-get KEY_NAME
+# Prints one decrypted value from the SOPS+age vault.
+set -eu
+VAULT="${VAULT_FILE:-$HOME/.claude/secrets/vault.sops.yaml}"
+if [ "$#" -lt 1 ]; then
+  echo "usage: vault-get KEY_NAME" >&2
+  exit 2
+fi
+exec sops -d --extract "[\"$1\"]" "$VAULT"

@@ -1,0 +1,6 @@
+# Example SOPS config. Copy to ~/.claude/secrets/.sops.yaml and replace the recipients.
+creation_rules:
+  - path_regex: .*\.sops\.ya?ml$
+    age: >-
+      age1...replace-with-your-first-age-public-key...,
+      age1...replace-with-your-second-age-public-key...

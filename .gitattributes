@@ -1,0 +1,7 @@
+# Keep shell scripts LF so they run on Linux/macOS nodes and in Git Bash.
+*.sh text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+secrets-vault/scripts/vault-* text eol=lf
+*.cmd text eol=crlf

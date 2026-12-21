@@ -1,0 +1,5 @@
+#!/bin/sh
+# List key names only (never values).
+set -eu
+VAULT="${VAULT_FILE:-$HOME/.claude/secrets/vault.sops.yaml}"
+sops -d --output-type dotenv "$VAULT" | cut -d= -f1
